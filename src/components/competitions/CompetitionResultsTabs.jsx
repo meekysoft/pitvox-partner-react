@@ -311,16 +311,20 @@ function HotlapRound({ competitionId, roundMeta, roundData }) {
 
   return (
     <div>
-      <div className="pvx-session-tabs">
-        {subTabs.map((t) => (
-          <button
-            key={t.id}
-            onClick={() => setActiveSub(t.id)}
-            className={`pvx-session-tab ${effectiveSub === t.id ? 'pvx-session-tab--active' : ''}`}
-          >
-            {t.label}
-          </button>
-        ))}
+      {/* A round can have many practice cycles (P1…P24+), so the pill bar scrolls
+          horizontally rather than spilling off the page. */}
+      <div className="pvx-session-tabs-scroll">
+        <div className="pvx-session-tabs">
+          {subTabs.map((t) => (
+            <button
+              key={t.id}
+              onClick={() => setActiveSub(t.id)}
+              className={`pvx-session-tab ${effectiveSub === t.id ? 'pvx-session-tab--active' : ''}`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
       </div>
       {effectiveSub === 'leaderboard' ? (
         <HotlapLeaderboard leaderboard={leaderboard} heading={heading} />

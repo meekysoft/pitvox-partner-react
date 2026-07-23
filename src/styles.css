@@ -1208,6 +1208,17 @@
 
 /* ─── Session tabs ──────────────────────────────────────────────── */
 
+/* Horizontal scroller for the session pill bar; hides the scrollbar so the pill
+   reads cleanly even with many practice cycles (P1…P24+). */
+.pvx-session-tabs-scroll {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.pvx-session-tabs-scroll::-webkit-scrollbar {
+  display: none;
+}
+
 .pvx-session-tabs {
   display: flex;
   gap: 0.25rem;
