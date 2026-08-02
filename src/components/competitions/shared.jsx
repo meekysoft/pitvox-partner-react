@@ -2,6 +2,8 @@
  * Shared UI primitives for competition components.
  */
 
+import { ScrollableTabBar } from '../ScrollableTabBar.jsx'
+
 // ─── Nation flags ─────────────────────────────────────────────────────────
 
 export const NATION_FLAGS = {
@@ -73,17 +75,20 @@ export function SessionTabs({ sessions, activeSession, onSelect }) {
   )
 
   return (
-    <div className="pvx-session-tabs">
-      {sorted.map((s) => (
-        <button
-          key={s.type}
-          onClick={() => onSelect(s.type)}
-          className={`pvx-session-tab ${activeSession === s.type ? 'pvx-session-tab--active' : ''}`}
-        >
-          {formatSessionLabel(s.type)}
-        </button>
-      ))}
-    </div>
+    <ScrollableTabBar scrollKey={activeSession} label="sessions">
+      <div className="pvx-session-tabs">
+        {sorted.map((s) => (
+          <button
+            key={s.type}
+            onClick={() => onSelect(s.type)}
+            data-tab-active={activeSession === s.type}
+            className={`pvx-session-tab ${activeSession === s.type ? 'pvx-session-tab--active' : ''}`}
+          >
+            {formatSessionLabel(s.type)}
+          </button>
+        ))}
+      </div>
+    </ScrollableTabBar>
   )
 }
 

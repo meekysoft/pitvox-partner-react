@@ -15,6 +15,7 @@
 import { useState, useMemo } from 'react'
 import { useCompetitionConfig, useCompetitionAllRounds, useCompetitionLeaderboard, useCompetitionRoundLeaderboard } from '../../hooks/useCompetitions.js'
 import { formatCarName } from '../../utils/format.js'
+import { ScrollableTabBar } from '../ScrollableTabBar.jsx'
 import { StandingsTable } from './StandingsTable.jsx'
 import { RoundSessionResults } from './RoundResults.jsx'
 import { PODIUM_MEDALS, CompLoadingState, CompEmptyState, CompRankBadge, NationFlag, formatSessionLabel, isRoundClosed } from './shared.jsx'
@@ -142,21 +143,24 @@ export function CompetitionResultsTabs({ competitionId, className }) {
   return (
     <div className={className || ''}>
       {/* Tab bar */}
-      <div className="pvx-results-tabs">
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            className={`pvx-results-tab ${effectiveTab === tab.id ? 'pvx-results-tab--active' : ''}`}
-            onClick={() => setActiveTab(tab.id)}
-            title={tab.track || undefined}
-          >
-            <span className="pvx-results-tab-label">{tab.label}</span>
-            {tab.track && (
-              <span className="pvx-results-tab-track">{tab.track}</span>
-            )}
-          </button>
-        ))}
-      </div>
+      <ScrollableTabBar className="pvx-results-tabs-scroll" scrollKey={effectiveTab} label="rounds">
+        <div className="pvx-results-tabs">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              className={`pvx-results-tab ${effectiveTab === tab.id ? 'pvx-results-tab--active' : ''}`}
+              onClick={() => setActiveTab(tab.id)}
+              data-tab-active={effectiveTab === tab.id}
+              title={tab.track || undefined}
+            >
+              <span className="pvx-results-tab-label">{tab.label}</span>
+              {tab.track && (
+                <span className="pvx-results-tab-track">{tab.track}</span>
+              )}
+            </button>
+          ))}
+        </div>
+      </ScrollableTabBar>
 
       {/* Tab content */}
       {content}
@@ -311,21 +315,22 @@ function HotlapRound({ competitionId, roundMeta, roundData }) {
 
   return (
     <div>
-      {/* A round can have many practice cycles (P1…P24+), so the pill bar scrolls
+      {/* A round can have many practice cycles (P1…P50+), so the pill bar scrolls
           horizontally rather than spilling off the page. */}
-      <div className="pvx-session-tabs-scroll">
+      <ScrollableTabBar scrollKey={effectiveSub} label="sessions">
         <div className="pvx-session-tabs">
           {subTabs.map((t) => (
             <button
               key={t.id}
               onClick={() => setActiveSub(t.id)}
+              data-tab-active={effectiveSub === t.id}
               className={`pvx-session-tab ${effectiveSub === t.id ? 'pvx-session-tab--active' : ''}`}
             >
               {t.label}
             </button>
           ))}
         </div>
-      </div>
+      </ScrollableTabBar>
       {effectiveSub === 'leaderboard' ? (
         <HotlapLeaderboard leaderboard={leaderboard} heading={heading} />
       ) : (

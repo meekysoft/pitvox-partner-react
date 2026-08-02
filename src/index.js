@@ -106,6 +106,9 @@ export { RecordsTable } from './components/dashboard/RecordsTable.jsx'
 export { UpcomingEvents } from './components/dashboard/UpcomingEvents.jsx'
 export { NotificationsCard } from './components/dashboard/NotificationsCard.jsx'
 
+// Shared — UI primitives
+export { ScrollableTabBar } from './components/ScrollableTabBar.jsx'
+
 // Shared — Competition utilities (for composing competition pages)
 export {
   TypeBadge,

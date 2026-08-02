@@ -1206,18 +1206,72 @@
   gap: 0.25rem;
 }
 
-/* ─── Session tabs ──────────────────────────────────────────────── */
+/* ─── Scrollable tab bars ───────────────────────────────────────── */
 
-/* Horizontal scroller for the session pill bar; hides the scrollbar so the pill
-   reads cleanly even with many practice cycles (P1…P24+). */
-.pvx-session-tabs-scroll {
+/* Used wherever a tab/pill bar can outgrow the viewport (a hotlap round carries
+   50+ practice cycles). The scrollbar stays visible and ScrollableTabBar adds
+   edge chevrons + wheel scrolling, so a wheel mouse can reach every tab. */
+.pvx-tabscroll {
+  position: relative;
+}
+
+.pvx-tabscroll-viewport {
   overflow-x: auto;
-  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--pvx-border) transparent;
 }
 
-.pvx-session-tabs-scroll::-webkit-scrollbar {
-  display: none;
+.pvx-tabscroll-viewport::-webkit-scrollbar {
+  height: 8px;
 }
+
+.pvx-tabscroll-viewport::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.pvx-tabscroll-viewport::-webkit-scrollbar-thumb {
+  background: var(--pvx-border);
+  border-radius: 4px;
+}
+
+.pvx-tabscroll-viewport::-webkit-scrollbar-thumb:hover {
+  background: var(--pvx-text-dimmed);
+}
+
+.pvx-tabscroll-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  padding: 0;
+  border: 1px solid var(--pvx-border);
+  border-radius: 9999px;
+  background: var(--pvx-bg-card);
+  color: var(--pvx-text-primary);
+  cursor: pointer;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.35);
+  transition: background 150ms, color 150ms;
+}
+
+.pvx-tabscroll-arrow:hover {
+  background: var(--pvx-tag-bg);
+}
+
+.pvx-tabscroll-arrow--left {
+  left: 0;
+}
+
+.pvx-tabscroll-arrow--right {
+  right: 0;
+}
+
+/* ─── Session tabs ──────────────────────────────────────────────── */
 
 .pvx-session-tabs {
   display: flex;
@@ -1457,13 +1511,19 @@
 
 /* ─── Results tabs ─────────────────────────────────────────────── */
 
+/* Overflow lives on the ScrollableTabBar viewport that wraps this bar; the bar
+   itself sizes to its content so the underline spans every tab, not just the
+   visible slice. */
+.pvx-results-tabs-scroll {
+  margin-bottom: 1.5rem;
+}
+
 .pvx-results-tabs {
   display: flex;
   gap: 0.25rem;
-  overflow-x: auto;
+  width: max-content;
+  min-width: 100%;
   border-bottom: 1px solid var(--pvx-border);
-  margin-bottom: 1.5rem;
-  scrollbar-width: thin;
 }
 
 .pvx-results-tab {
