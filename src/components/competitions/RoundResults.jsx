@@ -267,7 +267,7 @@ function SessionResultRow({ result, isRace, fastestSplits, rowIndex, displayPosi
           <>
             <td className="pvx-td pvx-hidden-below-sm">{result.lapsCompleted}</td>
             <td className="pvx-td pvx-td--mono pvx-td--muted pvx-hidden-below-sm">
-              {result.position === 1 ? (result.totalTime || '-') : (result.gap || '-')}
+              {pos === 1 ? (result.totalTime || '-') : (result.gap || '-')}
             </td>
             <td className="pvx-td pvx-td--center">
               <span className="pvx-session-points">{result.points}</span>
