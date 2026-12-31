@@ -1,5 +1,7 @@
 # Changelog
 
+## [0.7.29](https://github.com/meekysoft/pitvox-partner-react/compare/v0.7.28...v0.7.29) (2026-12-31)
+
 ## [0.7.28](https://github.com/meekysoft/pitvox-partner-react/compare/v0.7.27...v0.7.28) (2026-12-13)
 
 ## [0.7.27](https://github.com/meekysoft/pitvox-partner-react/compare/v0.7.26...v0.7.27) (2026-08-02)
